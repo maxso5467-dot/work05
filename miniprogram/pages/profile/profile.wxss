@@ -1,0 +1,171 @@
+.profile-page {
+  min-height: 100vh;
+  background: var(--gray-100);
+  padding-bottom: 48px;
+}
+
+/* 用户卡片 */
+.profile-banner {
+  height: 80px;
+  background: var(--primary);
+}
+.profile-body {
+  padding: 0 24px 24px;
+  margin-top: -40px;
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+}
+.avatar-wrap {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 4px solid white;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  background: white;
+  flex-shrink: 0;
+}
+.avatar {
+  width: 100%;
+  height: 100%;
+}
+.profile-info {
+  flex: 1;
+  padding-bottom: 8px;
+}
+.profile-name {
+  font-size: 20px;
+  font-weight: 700;
+  display: block;
+}
+.profile-email {
+  font-size: 14px;
+  color: var(--gray-500);
+  display: block;
+  margin-top: 2px;
+}
+.profile-date {
+  font-size: 12px;
+  color: var(--gray-400);
+  display: block;
+  margin-top: 2px;
+}
+
+/* 统计网格 */
+.stats-grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 16px;
+  gap: 10px;
+}
+.stats-grid .card {
+  margin: 0;
+}
+.stat-item {
+  flex: 1 1 calc(50% - 5px);
+  min-width: 0;
+  padding: 20px 16px;
+  text-align: center;
+}
+.stat-num {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--gray-900);
+}
+.stat-label {
+  font-size: 12px;
+  color: var(--gray-400);
+  display: block;
+  margin-top: 4px;
+}
+
+/* 菜单 */
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+}
+.menu-item + .menu-item {
+  border-top: 1px solid var(--gray-100);
+}
+.menu-icon {
+  font-size: 20px;
+}
+.menu-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gray-900);
+  display: block;
+}
+.menu-sub {
+  font-size: 12px;
+  color: var(--gray-400);
+  display: block;
+  margin-top: 2px;
+}
+.menu-arrow {
+  font-size: 24px;
+  color: var(--gray-300);
+}
+.version {
+  font-size: 12px;
+  color: var(--gray-400);
+  font-family: monospace;
+}
+
+/* 退出 */
+.btn-logout {
+  width: calc(100% - 32px);
+  margin: 20px 16px;
+  padding: 14px;
+  border-radius: 10px;
+  background: white;
+  border: 1px solid var(--gray-200);
+  color: var(--red-500);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* 弹窗 */
+.modal-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+}
+.modal {
+  width: 85vw;
+  max-width: 400px;
+  background: white;
+  border-radius: 16px;
+  padding: 28px;
+}
+.modal-title {
+  font-size: 18px;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 20px;
+}
+.form-group {
+  margin-bottom: 16px;
+}
+.label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray-600);
+  margin-bottom: 6px;
+}
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+}
+.modal-actions .btn {
+  flex: 1;
+}

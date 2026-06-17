@@ -1,0 +1,66 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  background: var(--gray-100);
+}
+
+/* 品牌区 */
+.brand-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 40px;
+}
+.brand-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+.brand-name {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-bottom: 4px;
+}
+.brand-slogan {
+  font-size: 13px;
+  color: var(--gray-400);
+}
+
+/* 卡片 */
+.login-card {
+  width: 100%;
+  background: white;
+  border-radius: 16px;
+  padding: 40px 28px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+.login-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--gray-900);
+  display: block;
+  margin-bottom: 4px;
+}
+.login-sub {
+  font-size: 14px;
+  color: var(--gray-400);
+  display: block;
+  margin-bottom: 28px;
+}
+
+/* 切换提示 */
+.switch-text {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 14px;
+  color: var(--gray-500);
+}
+.link {
+  color: var(--primary);
+  font-weight: 600;
+  margin-left: 4px;
+}

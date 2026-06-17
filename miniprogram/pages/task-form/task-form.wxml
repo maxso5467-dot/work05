@@ -1,0 +1,63 @@
+<view class="form-page">
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="empty-state"><text>加载中...</text></view>
+
+  <!-- 404 -->
+  <view wx:elif="{{notFound}}" class="empty-state">
+    <text style="font-size:64px">❓</text>
+    <text>任务不存在</text>
+    <button class="btn btn-primary mt-16" bindtap="goBack">返回列表</button>
+  </view>
+
+  <!-- 表单 -->
+  <view wx:else class="card p-16">
+    <view class="form-group">
+      <text class="label">任务标题 *</text>
+      <input class="input" placeholder="请输入任务标题" value="{{form.title}}" bindinput="onInput" data-field="title" />
+    </view>
+
+    <view class="form-group">
+      <text class="label">任务详情</text>
+      <textarea class="input textarea" placeholder="补充更多细节信息..." value="{{form.description}}" bindinput="onInput" data-field="description" />
+    </view>
+
+    <view class="form-group">
+      <text class="label">截止日期</text>
+      <input class="input" type="date" value="{{form.dueDate}}" bindinput="onInput" data-field="dueDate" />
+    </view>
+
+    <view class="form-group">
+      <text class="label">优先级</text>
+      <view class="priority-row">
+        <view
+          wx:for="{{priorities}}"
+          wx:key="value"
+          class="priority-btn pri-{{item.value}} {{form.priority === item.value ? 'active' : ''}}"
+          data-priority="{{item.value}}"
+          bindtap="onPriorityChange"
+        >{{item.label}}</view>
+      </view>
+    </view>
+
+    <!-- 状态切换（仅编辑模式显示） -->
+    <view wx:if="{{isEdit}}" class="form-group">
+      <view class="toggle-row" bindtap="toggleStatus">
+        <view>
+          <text class="toggle-label">任务已完成</text>
+          <text class="toggle-hint">切换此选项可更改任务状态</text>
+        </view>
+        <view class="toggle {{form.status === 'done' ? 'active' : ''}}">
+          <view class="toggle-knob"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="form-actions">
+      <button wx:if="{{isEdit}}" class="btn btn-danger flex-1" bindtap="handleDelete">🗑 删除任务</button>
+      <button class="btn btn-primary flex-1" loading="{{submitting}}" disabled="{{submitting}}" bindtap="handleSubmit">
+        {{isEdit ? '保存修改' : '创建任务'}}
+      </button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,104 @@
+<view class="task-page">
+  <!-- 顶部导航 -->
+  <view class="top-bar">
+    <text class="page-title">我的任务</text>
+    <view class="top-actions">
+      <text class="icon-btn" bindtap="toggleSelectMode">{{selectMode ? '取消' : '多选'}}</text>
+      <text class="icon-btn" bindtap="goProfile">👤</text>
+    </view>
+  </view>
+
+  <!-- 统计摘要 -->
+  <view class="stats-bar">
+    <text class="stats-text">共 {{total}} 个任务 · 已完成 {{stats.done || 0}} 个</text>
+  </view>
+
+  <!-- 筛选与搜索 -->
+  <view class="filter-row">
+    <view class="filter-tabs">
+      <view
+        wx:for="{{[{key:'all',label:'全部'},{key:'pending',label:'未完成'},{key:'done',label:'已完成'}]}}"
+        wx:key="key"
+        class="filter-tab {{activeFilter === item.key ? 'active' : ''}}"
+        data-filter="{{item.key}}"
+        bindtap="onFilterChange"
+      >{{item.label}}</view>
+    </view>
+    <view class="search-bar">
+      <input
+        class="search-input"
+        placeholder="搜索任务..."
+        value="{{keyword}}"
+        bindinput="onSearchInput"
+        bindconfirm="onSearchConfirm"
+      />
+      <text wx:if="{{keyword}}" class="search-clear" bindtap="onSearchClear">✕</text>
+    </view>
+  </view>
+
+  <!-- 批量操作栏 -->
+  <view wx:if="{{selectMode && selectedIds.length > 0}}" class="batch-bar">
+    <text class="batch-count">已选 {{selectedIds.length}} 项</text>
+    <view class="batch-btns">
+      <button class="btn btn-sm" style="background:var(--green-100);color:var(--green-600);" bindtap="batchComplete">✓ 批量完成</button>
+      <button class="btn btn-sm" style="background:var(--red-100);color:var(--red-600);" bindtap="batchDelete">✕ 批量删除</button>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="empty-state">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:elif="{{tasks.length === 0}}" class="empty-state">
+    <text style="font-size:64px">📋</text>
+    <text>暂无匹配的任务</text>
+  </view>
+
+  <!-- 任务列表 -->
+  <view wx:else class="task-list">
+    <view
+      wx:for="{{tasks}}"
+      wx:key="_id"
+      class="task-card {{selectMode ? 'selectable' : ''}}"
+    >
+      <!-- 多选框 -->
+      <view wx:if="{{selectMode}}" class="select-check" data-id="{{item._id}}" bindtap="onSelectItem">
+        <view class="checkbox {{selectedIds.indexOf(item._id) > -1 ? 'checked' : ''}}">
+          <text wx:if="{{selectedIds.indexOf(item._id) > -1}}">✓</text>
+        </view>
+      </view>
+
+      <!-- 完成圆圈 -->
+      <view wx:if="{{!selectMode}}" class="check-circle {{item.status === 'done' ? 'checked' : ''}}" data-id="{{item._id}}" data-status="{{item.status}}" catchtap="toggleStatus">
+        <text wx:if="{{item.status === 'done'}}">✓</text>
+      </view>
+
+      <!-- 内容 -->
+      <view class="task-body" bindtap="goEdit" data-id="{{item._id}}">
+        <text class="task-title {{item.status === 'done' ? 'done' : ''}}">{{item.title}}</text>
+        <text wx:if="{{item.description}}" class="task-desc">{{item.description}}</text>
+        <view class="task-meta">
+          <text class="tag tag-{{item.priority}}">{{priorityLabel(item.priority)}}优先级</text>
+          <text class="task-date">{{fmtDate(item.dueDate)}}</text>
+          <text class="badge {{statusClass(item)}}">{{statusText(item)}}</text>
+        </view>
+      </view>
+
+      <!-- 删除按钮 -->
+      <view wx:if="{{!selectMode}}" class="task-delete" data-id="{{item._id}}" catchtap="confirmDelete">
+        <text>🗑</text>
+      </view>
+    </view>
+
+    <!-- 加载更多 -->
+    <view wx:if="{{loadingMore}}" class="loading-more">加载更多...</view>
+    <view wx:elif="{{!hasMore && tasks.length > 0}}" class="loading-more">— 已全部加载 —</view>
+  </view>
+
+  <!-- 新建按钮 -->
+  <view class="fab" bindtap="goAdd">
+    <text class="fab-text">+</text>
+  </view>
+</view>

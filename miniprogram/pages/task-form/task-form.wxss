@@ -1,0 +1,92 @@
+.form-page {
+  min-height: 100vh;
+  background: var(--gray-100);
+  padding: 16px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+.label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gray-700);
+  margin-bottom: 6px;
+}
+.textarea {
+  min-height: 100px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  font-size: 14px;
+  background: var(--gray-50);
+  box-sizing: border-box;
+}
+
+/* 优先级选择 */
+.priority-row {
+  display: flex;
+  gap: 8px;
+}
+.priority-btn {
+  flex: 1;
+  text-align: center;
+  padding: 10px;
+  border-radius: 8px;
+  border: 2px solid var(--gray-200);
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+.pri-high { color: var(--red-600); background: var(--red-50); }
+.pri-high.active { border-color: var(--red-500); }
+.pri-medium { color: var(--yellow-600); background: var(--yellow-50); }
+.pri-medium.active { border-color: var(--yellow-500); }
+.pri-low { color: var(--blue-500); background: var(--blue-50); }
+.pri-low.active { border-color: var(--blue-500); }
+
+/* 状态切换 */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  background: var(--gray-50);
+  border-radius: 8px;
+}
+.toggle-label { font-size: 14px; font-weight: 600; color: var(--gray-700); }
+.toggle-hint { font-size: 12px; color: var(--gray-400); display: block; margin-top: 2px; }
+.toggle {
+  width: 44px;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--gray-300);
+  transition: background 0.2s;
+  position: relative;
+  flex-shrink: 0;
+}
+.toggle.active { background: var(--green-500); }
+.toggle-knob {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: white;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: transform 0.2s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+.toggle.active .toggle-knob { transform: translateX(20px); }
+
+/* 操作按钮 */
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+}
+.form-actions .btn {
+  flex: 1;
+}

@@ -1,0 +1,39 @@
+<view class="login-page">
+  <view class="brand-area">
+    <view class="brand-icon">🚀</view>
+    <text class="brand-name">加入 TaskFlow</text>
+    <text class="brand-slogan">开启高效的任务管理之旅</text>
+  </view>
+
+  <view class="login-card">
+    <text class="login-title">创建账号</text>
+    <text class="login-sub">注册即享高效任务管理体验</text>
+
+    <view class="form">
+      <view class="input-group mb-16">
+        <text class="input-icon">👤</text>
+        <input class="input" placeholder="设置用户名" value="{{username}}" bindinput="onInput" data-field="username" />
+      </view>
+      <view class="input-group mb-16">
+        <text class="input-icon">📧</text>
+        <input class="input" type="text" placeholder="请输入邮箱" value="{{email}}" bindinput="onInput" data-field="email" />
+      </view>
+      <view class="input-group mb-16">
+        <text class="input-icon">🔒</text>
+        <input class="input" password placeholder="设置密码" value="{{password}}" bindinput="onInput" data-field="password" />
+      </view>
+      <view class="input-group mb-16">
+        <text class="input-icon">🛡️</text>
+        <input class="input" password placeholder="请再次输入密码" value="{{confirm}}" bindinput="onInput" data-field="confirm" />
+      </view>
+      <button class="btn btn-primary btn-block" bindtap="handleRegister" loading="{{loading}}" disabled="{{loading}}">
+        注册并登录
+      </button>
+    </view>
+
+    <view class="switch-text">
+      <text>已有账号？</text>
+      <text class="link" bindtap="goLogin">立即登录</text>
+    </view>
+  </view>
+</view>
