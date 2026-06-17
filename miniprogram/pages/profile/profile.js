@@ -16,13 +16,20 @@ Page({
       wx.reLaunch({ url: '/pages/login/login' })
       return
     }
-    this.setData({ user: app.globalData.userInfo })
+    this.setData({ user: this.formatUser(app.globalData.userInfo) })
     this.loadStats()
   },
 
   onShow() {
-    // 同步最新 userInfo
-    this.setData({ user: app.globalData.userInfo })
+    this.setData({ user: this.formatUser(app.globalData.userInfo) })
+  },
+
+  formatUser(u) {
+    if (!u) return null
+    const createdAt = u.createdAt
+      ? new Date(u.createdAt).toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' })
+      : ''
+    return { ...u, _createdAt: createdAt }
   },
 
   async loadStats() {
@@ -88,10 +95,4 @@ Page({
     })
   },
 
-  fmtDate(d) {
-    if (!d) return ''
-    return new Date(d).toLocaleDateString('zh-CN', {
-      year: 'numeric', month: 'long', day: 'numeric'
-    })
-  }
 })

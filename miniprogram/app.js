@@ -8,10 +8,18 @@ App({
   onLaunch() {
     // 恢复登录状态
     const token = wx.getStorageSync('token')
-    const userInfo = wx.getStorageSync('userInfo')
+    const raw = wx.getStorageSync('userInfo')
+    let userInfo = null
+    if (raw) {
+      try {
+        userInfo = typeof raw === 'string' ? JSON.parse(raw) : raw
+      } catch (e) {
+        userInfo = null
+      }
+    }
     if (token) {
       this.globalData.token = token
-      this.globalData.userInfo = userInfo || null
+      this.globalData.userInfo = userInfo
     }
   },
 

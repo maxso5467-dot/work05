@@ -13,6 +13,11 @@ Page({
     stats: { total: 0, done: 0, pending: 0, overdue: 0 },
     // 筛选
     activeFilter: 'all',
+    filterTabs: [
+      { key: 'all', label: '全部' },
+      { key: 'pending', label: '未完成' },
+      { key: 'done', label: '已完成' }
+    ],
     keyword: '',
     // 批量选择
     selectMode: false,
@@ -61,7 +66,7 @@ Page({
 
     try {
       const res = await api.get('/tasks', params, false)
-      const list = res.data.list || []
+      const list = (res.data.list || []).map(t => this.formatTask(t))
       const newTasks = page === 1 ? list : [...this.data.tasks, ...list]
       this.setData({
         tasks: newTasks,
@@ -127,9 +132,12 @@ Page({
     try {
       await api.put('/tasks/' + id, { status: newStatus }, false)
       // 本地更新
-      const tasks = this.data.tasks.map(t =>
-        t._id === id ? { ...t, status: newStatus } : t
-      )
+      const tasks = this.data.tasks.map(t => {
+        if (t._id === id) {
+          return this.formatTask({ ...t, status: newStatus })
+        }
+        return t
+      })
       this.setData({ tasks })
       this.loadStats()
       wx.showToast({ title: newStatus === 'done' ? '已完成' : '已重置', icon: 'success' })
@@ -167,6 +175,7 @@ Page({
   toggleSelectMode() {
     const selectMode = !this.data.selectMode
     this.setData({ selectMode, selectedIds: [] })
+    this.updateTaskSelection()
   },
 
   onSelectItem(e) {
@@ -176,10 +185,14 @@ Page({
     if (idx > -1) selectedIds.splice(idx, 1)
     else selectedIds.push(id)
     this.setData({ selectedIds })
+    this.updateTaskSelection()
   },
 
-  isSelected(id) {
-    return this.data.selectedIds.indexOf(id) > -1
+  // 将 selectedIds 同步到每个 task 的 _selected 字段
+  updateTaskSelection() {
+    const { tasks, selectedIds } = this.data
+    const set = new Set(selectedIds)
+    this.setData({ tasks: tasks.map(t => ({ ...t, _selected: set.has(t._id) })) })
   },
 
   async batchComplete() {
@@ -228,32 +241,22 @@ Page({
     })
   },
 
-  // 辅助函数
-  priorityLabel(p) {
-    return p === 'high' ? '高' : p === 'medium' ? '中' : '低'
-  },
-
-  isOverdue(task) {
-    if (task.status === 'done') return false
-    if (!task.dueDate) return false
-    return new Date(task.dueDate) < new Date(new Date().toDateString())
-  },
-
-  statusText(task) {
-    if (task.status === 'done') return '已完成'
-    if (this.isOverdue(task)) return '已逾期'
-    return '未完成'
-  },
-
-  statusClass(task) {
-    if (task.status === 'done') return 'badge-done'
-    if (this.isOverdue(task)) return 'badge-overdue'
-    return 'badge-pending'
-  },
-
-  fmtDate(date) {
-    if (!date) return '未设置'
-    return new Date(date).toISOString().split('T')[0]
+  // 预处理任务显示字段（禁止 WXML 调用函数）
+  formatTask(task) {
+    const p = task.priority || 'medium'
+    const priorityLabel = p === 'high' ? '高' : p === 'medium' ? '中' : '低'
+    const dueDateStr = task.dueDate ? new Date(task.dueDate).toISOString().split('T')[0] : '未设置'
+    const isOverdue = task.status !== 'done' && task.dueDate && new Date(task.dueDate) < new Date(new Date().toDateString())
+    let statusText = '未完成'
+    let statusClass = 'badge-pending'
+    if (task.status === 'done') {
+      statusText = '已完成'
+      statusClass = 'badge-done'
+    } else if (isOverdue) {
+      statusText = '已逾期'
+      statusClass = 'badge-overdue'
+    }
+    return { ...task, _selected: false, _priorityLabel: priorityLabel, _dueDate: dueDateStr, _statusText: statusText, _statusClass: statusClass }
   },
 
   goProfile() {

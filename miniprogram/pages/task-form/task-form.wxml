@@ -23,7 +23,9 @@
 
     <view class="form-group">
       <text class="label">截止日期</text>
-      <input class="input" type="date" value="{{form.dueDate}}" bindinput="onInput" data-field="dueDate" />
+      <picker mode="date" value="{{form.dueDate}}" bindchange="onDateChange">
+        <view class="input">{{form.dueDate || '请选择日期'}}</view>
+      </picker>
     </view>
 
     <view class="form-group">

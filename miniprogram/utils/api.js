@@ -84,7 +84,7 @@ const api = {
     return request({ url, method: 'DELETE', data, showLoading })
   },
   patch(url, data, showLoading) {
-    return request({ url, method: 'PATCH' })
+    return request({ url, method: 'PATCH', data, showLoading })
   }
 }
 

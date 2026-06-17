@@ -22,6 +22,10 @@ Page({
     ]
   },
 
+  goBack() {
+    wx.navigateBack()
+  },
+
   onLoad(options) {
     if (!app.isLoggedIn()) {
       wx.reLaunch({ url: '/pages/login/login' })
@@ -63,6 +67,11 @@ Page({
   onInput(e) {
     const { field } = e.currentTarget.dataset
     const form = { ...this.data.form, [field]: e.detail.value }
+    this.setData({ form })
+  },
+
+  onDateChange(e) {
+    const form = { ...this.data.form, dueDate: e.detail.value }
     this.setData({ form })
   },
 

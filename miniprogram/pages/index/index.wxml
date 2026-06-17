@@ -17,7 +17,7 @@
   <view class="filter-row">
     <view class="filter-tabs">
       <view
-        wx:for="{{[{key:'all',label:'全部'},{key:'pending',label:'未完成'},{key:'done',label:'已完成'}]}}"
+        wx:for="{{filterTabs}}"
         wx:key="key"
         class="filter-tab {{activeFilter === item.key ? 'active' : ''}}"
         data-filter="{{item.key}}"
@@ -65,8 +65,8 @@
     >
       <!-- 多选框 -->
       <view wx:if="{{selectMode}}" class="select-check" data-id="{{item._id}}" bindtap="onSelectItem">
-        <view class="checkbox {{selectedIds.indexOf(item._id) > -1 ? 'checked' : ''}}">
-          <text wx:if="{{selectedIds.indexOf(item._id) > -1}}">✓</text>
+        <view class="checkbox {{item._selected ? 'checked' : ''}}">
+          <text wx:if="{{item._selected}}">✓</text>
         </view>
       </view>
 
@@ -80,9 +80,9 @@
         <text class="task-title {{item.status === 'done' ? 'done' : ''}}">{{item.title}}</text>
         <text wx:if="{{item.description}}" class="task-desc">{{item.description}}</text>
         <view class="task-meta">
-          <text class="tag tag-{{item.priority}}">{{priorityLabel(item.priority)}}优先级</text>
-          <text class="task-date">{{fmtDate(item.dueDate)}}</text>
-          <text class="badge {{statusClass(item)}}">{{statusText(item)}}</text>
+          <text class="tag tag-{{item.priority}}">{{item._priorityLabel}}优先级</text>
+          <text class="task-date">{{item._dueDate}}</text>
+          <text class="badge {{item._statusClass}}">{{item._statusText}}</text>
         </view>
       </view>
 

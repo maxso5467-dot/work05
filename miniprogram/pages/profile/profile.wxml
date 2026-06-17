@@ -9,7 +9,7 @@
       <view class="profile-info">
         <text class="profile-name">{{user ? user.username : '用户'}}</text>
         <text class="profile-email" wx:if="{{user}}">{{user.email}}</text>
-        <text class="profile-date" wx:if="{{user}}">注册时间：{{fmtDate(user.createdAt)}}</text>
+        <text class="profile-date" wx:if="{{user}}">注册时间：{{user._createdAt}}</text>
       </view>
     </view>
   </view>
